@@ -46,9 +46,32 @@ Write a casual Chinese body text (NOT a repeat of slide content). Include hashta
 
 Save to `xhs_post.md`.
 
+### Step 2.5: Ask Theme Preference
+
+Ask the user which Catppuccin flavor they prefer (show all four):
+
+| Flavor | Style | Background |
+|--------|-------|------------|
+| **Mocha** | Dark (default) | `#1e1e2e` |
+| **Macchiato** | Dark, slightly lighter | `#24273a` |
+| **Frappé** | Dark, muted | `#303446` |
+| **Latte** | Light | `#eff1f5` |
+
+Preview: https://catppuccin.com/palette/
+
+If user has no preference, default to **Mocha**.
+
 ### Step 3: Generate Typst Cards
 
-Create a `.typ` file using the template in `template/catppuccin-mocha.typ`. Key specs:
+Import the chosen palette + shared components:
+
+```typst
+#import "catppuccin-mocha.typ": *    // ← swap this line to change theme
+#import "xhs-components.typ": *
+#show: xhs-page-setup
+```
+
+All four palette files are in `template/`. Key specs:
 
 **Page dimensions (3:4 ratio):**
 ```

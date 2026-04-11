@@ -1,4 +1,4 @@
-// ─── Catppuccin Mocha Palette ───
+// ─── Catppuccin Mocha Palette (Dark Theme) ───
 #let base = rgb("#1e1e2e")
 #let mantle = rgb("#181825")
 #let crust = rgb("#11111b")
@@ -33,7 +33,7 @@
   fill: base,
 )
 
-// Font fallback: macOS → Windows → Linux → Typst bundled
+// Font fallback: macOS → Windows → Linux
 #set text(
   font: ("PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"),
   size: 13pt,
@@ -45,153 +45,34 @@
 
 // ─── Reusable Components ───
 
-// Monospace text
-#let mono(body) = text(font: "Maple Mono NF", "Cascadia Code", "JetBrains Mono", "Fira Code", "Menlo", "Consolas", body)
+#let mono-fonts = ("Maple Mono NF", "Cascadia Code", "JetBrains Mono", "Fira Code", "Menlo", "Consolas")
+#let mono(body) = text(font: mono-fonts, body)
 
-// Section header with mauve left border
 #let section(title) = {
   v(6pt)
-  block(
-    inset: (left: 10pt, y: 4pt),
-    stroke: (left: 3.5pt + mauve),
-  )[
+  block(inset: (left: 10pt, y: 4pt), stroke: (left: 3.5pt + mauve))[
     #text(size: 17pt, weight: "bold", fill: mauve)[#title]
   ]
   v(6pt)
 }
 
-// Inline highlight (yellow)
-#let hl(body) = {
-  box(
-    fill: yellow.transparentize(75%),
-    inset: (x: 4pt, y: 2pt),
-    radius: 3pt,
-    baseline: 2pt,
-  )[#text(fill: yellow, weight: "bold")[#body]]
-}
+#let hl(body) = box(fill: yellow.transparentize(75%), inset: (x: 4pt, y: 2pt), radius: 3pt, baseline: 2pt)[#text(fill: yellow, weight: "bold")[#body]]
 
-// Username tag pill (mauve)
-#let tag(body) = {
-  box(
-    fill: mauve.transparentize(80%),
-    inset: (x: 8pt, y: 4pt),
-    radius: 12pt,
-  )[#text(fill: mauve, size: 10pt, weight: "bold")[#body]]
-}
+#let tag(body) = box(fill: mauve.transparentize(80%), inset: (x: 8pt, y: 4pt), radius: 12pt)[#text(fill: mauve, size: 10pt, weight: "bold")[#body]]
 
-// Code block (mantle bg, green text)
-#let code-block(body) = {
-  block(
-    width: 100%,
-    fill: mantle,
-    stroke: 1pt + surface1,
-    inset: 14pt,
-    radius: 8pt,
-  )[#text(font: "Maple Mono NF", "Cascadia Code", "JetBrains Mono", "Fira Code", "Menlo", "Consolas", size: 11pt, fill: green)[#body]]
-}
+#let code-block(body) = block(width: 100%, fill: mantle, stroke: 1pt + surface1, inset: 14pt, radius: 8pt)[#text(font: mono-fonts, size: 11pt, fill: green)[#body]]
 
-// Bullet list item
-#let bullet(body) = {
-  grid(
-    columns: (16pt, 1fr),
-    text(fill: mauve, weight: "bold")[•],
-    body,
-  )
-}
+#let bullet(body) = grid(columns: (16pt, 1fr), text(fill: mauve, weight: "bold")[•], body)
 
-// Stat card (big number + label)
-#let stat-card(number, label) = {
-  block(
-    fill: surface0,
-    inset: (x: 12pt, y: 10pt),
-    radius: 8pt,
-    width: 100%,
-  )[
-    #align(center)[
-      #text(size: 24pt, weight: "bold", fill: red)[#number]
-      #v(-6pt)
-      #text(size: 10pt, fill: subtext0)[#label]
-    ]
-  ]
-}
+#let stat-card(number, label) = block(fill: surface0, inset: (x: 12pt, y: 10pt), radius: 8pt, width: 100%)[#align(center)[#text(size: 24pt, weight: "bold", fill: red)[#number]#v(-6pt)#text(size: 10pt, fill: subtext0)[#label]]]
 
-// Info card (surface0 bg)
-#let info-card(body) = {
-  block(fill: surface0, inset: (x: 12pt, y: 8pt), radius: 8pt, width: 100%)[#body]
-}
+#let info-card(body) = block(fill: surface0, inset: (x: 12pt, y: 8pt), radius: 8pt, width: 100%)[#body]
 
-// Success block (green tint)
-#let success-block(body) = {
-  block(
-    fill: green.transparentize(90%),
-    stroke: 1pt + green.transparentize(70%),
-    inset: 12pt, radius: 8pt, width: 100%,
-  )[#body]
-}
+#let success-block(body) = block(fill: green.transparentize(90%), stroke: 1pt + green.transparentize(70%), inset: 12pt, radius: 8pt, width: 100%)[#body]
 
-// Error/warning block (red tint)
-#let error-block(body) = {
-  block(
-    fill: red.transparentize(90%),
-    stroke: 1pt + red.transparentize(70%),
-    inset: 12pt, radius: 8pt, width: 100%,
-  )[#body]
-}
+#let error-block(body) = block(fill: red.transparentize(90%), stroke: 1pt + red.transparentize(70%), inset: 12pt, radius: 8pt, width: 100%)[#body]
 
-// Callout block (yellow tint)
-#let callout-block(body) = {
-  block(
-    fill: yellow.transparentize(85%),
-    inset: 12pt, radius: 8pt, width: 100%,
-  )[#text(size: 12pt, fill: yellow)[#body]]
-}
+#let callout-block(body) = block(fill: yellow.transparentize(85%), inset: 12pt, radius: 8pt, width: 100%)[#text(size: 12pt, fill: yellow)[#body]]
 
-// ─── Example Usage ───
-// Delete everything below and write your own slides.
+// ─── Your slides below ───
 
-#align(center + horizon)[
-  #text(size: 32pt, weight: "bold", fill: text-color)[Your Title Here]
-  #v(-2pt)
-  #text(size: 34pt, weight: "bold", fill: red)["Accent Line"]
-  #v(20pt)
-  #text(size: 13pt, fill: overlay0)[Subtitle]
-  #v(28pt)
-  #tag[\@yourname]
-]
-
-#pagebreak()
-
-#section[Section Title]
-
-This is body text with a #hl[highlighted] keyword.
-
-#code-block[pip install your-tool]
-
-#bullet[First point]
-#v(3pt)
-#bullet[Second point with #hl[emphasis]]
-
-#v(8pt)
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  stat-card[42%][some metric],
-  stat-card[100][another metric],
-)
-
-#v(8pt)
-#error-block[
-  #text(weight: "bold", fill: red)[❌ Bad approach]
-  #v(2pt)
-  Explanation here
-]
-
-#v(6pt)
-#success-block[
-  #text(weight: "bold", fill: green)[✅ Good approach]
-  #v(2pt)
-  Explanation here
-]
-
-#v(6pt)
-#callout-block[*Note:* This is a callout]
