@@ -24,7 +24,7 @@ Dark theme, clean typography, developer-friendly aesthetic:
 
 ```bash
 # macOS
-brew install typst
+brew install typst font-maple-mono-nf-cn
 
 # Windows
 winget install typst
