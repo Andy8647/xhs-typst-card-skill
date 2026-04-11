@@ -23,8 +23,8 @@ Trigger phrases: "发小红书", "写个小红书帖子", "XHS post", "小红书
 ## Prerequisites
 
 - **Typst** — `brew install typst` (macOS) or see https://github.com/typst/typst
-- **Fonts** — PingFang SC (macOS built-in), Maple Mono NF (install from https://github.com/subframe7536/maple-font)
-- Maple Mono NF is optional — falls back to Menlo if unavailable
+- **CJK Font** — PingFang SC (macOS), Microsoft YaHei (Windows), or Noto Sans CJK SC (Linux: `sudo apt install fonts-noto-cjk`)
+- **Mono Font** — Maple Mono NF, Cascadia Code, JetBrains Mono, Fira Code, Menlo, or Consolas (uses first available)
 
 ## Workflow
 
@@ -89,8 +89,8 @@ pink: #f5c2e7      flamingo: #f2cdcd  rosewater: #f5e0dc
 
 ### Typography
 
-- Body: `PingFang SC`, 13pt, fill: text (#cdd6f4)
-- Mono/code: `Maple Mono NF`, 11pt
+- Body: PingFang SC / Microsoft YaHei / Noto Sans CJK SC (fallback chain), 13pt
+- Mono/code: Maple Mono NF / Cascadia Code / JetBrains Mono / Fira Code (fallback chain), 11pt
 - Section headers: 17pt bold, fill: mauve
 - Minimum readable size: 11pt (for mobile viewing)
 

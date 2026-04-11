@@ -33,8 +33,9 @@
   fill: base,
 )
 
+// Font fallback: macOS → Windows → Linux → Typst bundled
 #set text(
-  font: "PingFang SC",
+  font: ("PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"),
   size: 13pt,
   fill: text-color,
   lang: "zh",
@@ -45,7 +46,7 @@
 // ─── Reusable Components ───
 
 // Monospace text
-#let mono(body) = text(font: "Maple Mono NF", body)
+#let mono(body) = text(font: "Maple Mono NF", "Cascadia Code", "JetBrains Mono", "Fira Code", "Menlo", "Consolas", body)
 
 // Section header with mauve left border
 #let section(title) = {
@@ -86,7 +87,7 @@
     stroke: 1pt + surface1,
     inset: 14pt,
     radius: 8pt,
-  )[#text(font: "Maple Mono NF", size: 11pt, fill: green)[#body]]
+  )[#text(font: "Maple Mono NF", "Cascadia Code", "JetBrains Mono", "Fira Code", "Menlo", "Consolas", size: 11pt, fill: green)[#body]]
 }
 
 // Bullet list item

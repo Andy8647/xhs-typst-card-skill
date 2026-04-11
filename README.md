@@ -16,22 +16,26 @@ Turns any topic into a set of beautifully formatted card images ready for Xiaoho
 Dark theme, clean typography, developer-friendly aesthetic:
 
 - **Background**: Catppuccin Mocha base (`#1e1e2e`)
-- **Body font**: PingFang SC 13pt
-- **Mono font**: Maple Mono NF 11pt
+- **Body font**: PingFang SC / Microsoft YaHei / Noto Sans CJK SC, 13pt
+- **Mono font**: Maple Mono NF / Cascadia Code / JetBrains Mono, 11pt
 - **Accent colors**: Mauve headers, yellow highlights, green code blocks
 
 ## Prerequisites
 
 ```bash
-# Install Typst
+# macOS
 brew install typst
 
-# Optional: Install Maple Mono NF for code blocks
-# https://github.com/subframe7536/maple-font
-# Falls back to Menlo if unavailable
+# Windows
+winget install typst
+
+# Linux
+cargo install typst-cli
+# Also install CJK fonts: sudo apt install fonts-noto-cjk
 ```
 
-PingFang SC is built into macOS.
+CJK font fallback: PingFang SC (macOS) → Microsoft YaHei (Windows) → Noto Sans CJK SC (Linux).
+Mono font fallback: Maple Mono NF → Cascadia Code → JetBrains Mono → Fira Code → Menlo → Consolas.
 
 ## Install as Claude Code Skill
 
